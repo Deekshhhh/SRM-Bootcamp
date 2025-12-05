@@ -1,0 +1,147 @@
+DAY 2 (STRINGS AND RECURSION)
+1.	Check whether a string is Palindrome or not.
+class Main {
+    public static void main(String[] args) {
+        String str= "madam";
+        int left= 0;
+        int right= str.length()-1;
+        
+        while(left<right){
+            if(str.charAt(left)==str.charAt(right)) {
+                System.out.println("Its a palindrome");
+                return;
+            }
+            left++;
+            right--;
+        }
+            
+            System.out.println("its not a palindrome");
+    }
+}
+2. Rotate String
+class Solution {
+    public boolean rotateString(String s, String goal){
+        
+        if (s.length() != goal.length()) {
+            return false;
+        }
+        
+        String doubleS = s + s;
+        return doubleS.contains(goal);
+    } 
+}
+3.Valid anagram
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int [] freq = new int [26];
+        for(int i=0; i<s.length(); i++) {
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+        for(int i = 0; i<freq.length; i++) {
+            if(freq[i] !=0){
+                return false;
+            }
+        }
+        return true;
+    }
+}
+4. Maximum substrings with distinct start
+class Solution {
+    public int maxDistinct(String s) {
+
+        boolean[] seen = new boolean[26];
+        int count = 0;
+
+        for(char c : s.toCharArray()) {
+            if(!seen[c - 'a']) {
+                seen[c - 'a'] = true;
+                count++;
+            }
+        } 
+        return count;
+    }
+}
+5. Recursion question- print distinct binary string without consecutive ones
+public class Main 
+{
+    public static int countBinaryString(int n)
+    {
+        // base condition
+        if (n == 0) return 0;
+        if (n == 1) return 2;
+        if (n == 2) return 3;
+
+        // logic (Fibonacci relation)
+        return countBinaryString(n - 1) + countBinaryString(n - 2);
+    }
+
+    public static void main(String[] args) 
+    {
+        int n = 6;
+        System.out.println("Number of Binary Strings of length " + n +
+                           " with no consecutive ones: " + countBinaryString(n));
+    }
+}
+
+6. TILE PROBLEM USING RECURSION(Number of ways to tile a 4 x 4 board using 1 x 4 tiles)
+public class Main 
+{
+    public static int tile(int n)
+    {
+        
+        if (n == 0) return 1;
+        if (n == 1) return 1;
+        if (n == 2) return 1;
+        if (n == 3) return 1;
+        if (n == 4) return 2;
+        // logic (Fibonacci relation)
+        return tile(n - 1) + tile(n - 4);
+    }
+
+    public static void main(String[] args) 
+    {
+        int n = 4;
+        int ways = tile(n);
+        System.out.println("Number of ways to tile a 4 x " + n + " board using 1 x 4 tiles: " + ways);    }
+}
+7. TILE PROBLEM(Tile a 4×n board completely using 1×4 tiles)
+public class Main {
+    public static int countWays(int n) {
+        
+        if(n<41)
+        return 1;
+        return countWays(n-1)+countWays(n-4);
+    }
+    
+    public static void main(String[] args) {
+        int n=10;
+        System.out.println(countWays(n));
+    }
+}    
+        
+    8. HOUSE ROBBER PROBLEM:
+
+class Solution {
+    public static int robFrom(int[] nums, int index){
+
+        if(index >= nums.length) {
+            return 0;
+        }
+
+        int include = nums[index] + robFrom(nums, index + 2); 
+        int exclude = robFrom(nums, index + 1);
+
+        return Math.max(include,exclude); 
+    }
+    public int rob(int [] nums) {
+        return robFrom(nums,0);
+
+    }
+}
+
+
+
+
+    
+
